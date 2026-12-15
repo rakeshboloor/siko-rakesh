@@ -19,10 +19,41 @@ The current branch contains an interactive frontend workflow preview. It is **no
 
 ## SIKO curriculum scope
 
-- Grades 8–10: CBSE, ICSE, Maharashtra State Board.
-- Grades 11–12: JEE and NEET tracks.
+- Classes 8–10: CBSE, ICSE, Maharashtra State Board (SSC).
+- Classes 11–12: CBSE, ISC, Maharashtra State Board (HSC), plus JEE Main/JEE Advanced and NEET UG preparation tracks.
+- School-section subjects (where offered by the selected board/class): Physics, Chemistry, Mathematics, Biology, Social Studies, Hindi, Marathi and English. The curriculum registry must represent each board's actual subject names, combinations, language options and grade availability; do not assume every subject is a separately examined subject in every grade.
+- Senior secondary tracks additionally map the applicable Physics, Chemistry, Mathematics and Biology curricula for JEE/NEET.
+- IGCSE is out of scope for the initial release.
 - Use versioned curriculum records and approved textbook mappings. The syllabus source, board, grade, subject, edition and chapter identifiers must be stored with every generated item.
 - IGCSE is out of scope for the initial release.
+
+## Acadine-inspired red-pen evaluation experience
+
+Implement a teacher-style annotated answer-sheet viewer inspired by the publicly demonstrated Acadine workflow, without copying its proprietary UI assets or code:
+
+- Preserve the original student scan as an immutable source image/PDF.
+- Render AI-proposed red annotations as a separate overlay layer: ticks, crosses, underlines, circled marks, margin comments, step-level marks, corrected workings and a final examiner summary.
+- Every annotation must be anchored to a page coordinate and question/answer region, with a linked rubric criterion and rationale.
+- Support teacher add/edit/move/delete of annotations and teacher override of every proposed mark.
+- Export a flattened annotated PDF only after teacher approval; also retain the original and editable annotation data.
+- Avoid obscuring student writing. Provide zoom, page rotation, crop correction and side-by-side original/marked views.
+- Mark uncertain handwriting or diagram interpretation with a visible amber review flag, not a fabricated red correction.
+- Match the board's evaluation rubric and accepted alternate methods. Red ink is a visual convention, not a substitute for evidence-based marking.
+
+## Board-prescribed question paper compliance (hard requirement)
+
+Every generated school paper must be built from a verified, versioned official pattern for the selected board, class, subject and academic year. JEE and NEET use their respective NTA information bulletins and current syllabi, not a school-board template.
+
+The pattern registry must store:
+- issuing authority, official source URL/document, document checksum, publication/revision date and academic year;
+- board, class, subject, exam type and applicable syllabus version;
+- paper duration, maximum marks, section sequence, question numbering, compulsory/optional rules, internal choices, question types and per-question marks;
+- official sample/specimen paper and marking scheme, where available;
+- language/medium and any subject-specific instructions.
+
+Generation must be blocked when the exact current pattern has not been verified. Never fill a missing blueprint with generic percentages, assumed section structures, stale patterns or a model's memory. If official sources conflict or a board has not published the relevant year's pattern, mark it "Awaiting academic verification" and require an authorised academic admin to approve a documented interim specification before use. Clearly label internal practice papers as practice papers; never imply board endorsement.
+
+Keep separate pattern families for CBSE, CISCE ICSE, CISCE ISC, Maharashtra SSC, Maharashtra HSC, JEE Main, JEE Advanced and NEET UG. Board rules can differ by grade, subject and year, and must not be conflated.
 
 ## Integration principles
 
@@ -72,5 +103,10 @@ The current branch contains an interactive frontend workflow preview. It is **no
 - Teacher sign-off on generated content and answer-checking quality before enabling student release.
 
 ## Reference research
+
+- Acadine publicly describes handwritten answer-sheet evaluation, step-wise marking/partial credit, board-aligned rubrics, question-paper generation and student/batch performance analytics. Its Google Play listing describes teacher controls, question-paper editing and per-question feedback. SIKO's red-pen layer is an independently designed interaction based on the requested visual feedback style.
+- Official pattern sources to ingest and version include CBSE Academic sample question papers and marking schemes, CISCE specimen papers/regulations, Maharashtra State Board SSC/HSC notifications and papers, and NTA's JEE/NEET information bulletins and syllabi.
+- Example official sources reviewed during initial specification: CBSE Class X 2026–27 SQP/MS page; CBSE curriculum 2026–27; NTA JEE Main information bulletin page; NTA NEET UG bulletin. These are examples, not a complete curriculum corpus. The source registry must be refreshed for each academic year.
+- IntelGrader's public product describes curriculum mapping, concept mastery, formula-level diagnostics, spatial feedback, intervention cohorts and teacher review. SIKO should implement the same broad workflow goals independently, without copying proprietary code, private prompts, branding, or inaccessible internals.
 
 IntelGrader's public product describes curriculum mapping, concept mastery, formula-level diagnostics, spatial feedback, intervention cohorts and teacher review. Its teacher app describes editable answer keys, question-part parsing, stepwise marking and teacher-controlled publication. SIKO should implement the same broad workflow goals independently, without copying proprietary code, private prompts, branding, or inaccessible internals.
