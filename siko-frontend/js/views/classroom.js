@@ -7,6 +7,7 @@
 
 import { AppState } from '../state.js';
 import { Icons } from '../components.js';
+import { renderSmartTeachingCanvas } from './smartTeachingCanvas.js';
 
 /* ── Jitsi room name generator ───────────────────────────────────────────── */
 function jitsiRoomName(session) {
@@ -88,6 +89,10 @@ export function renderClassroom() {
           <button class="mode-toggle-btn ${c.mode === 'whiteboard' ? 'active' : ''}"
             onclick="window.setClassroomMode('whiteboard')">
             ✏️ Whiteboard
+          </button>
+          <button class="mode-toggle-btn ${c.mode === 'smartboard' ? 'active' : ''}"
+            onclick="window.setClassroomMode('smartboard')">
+            ✦ Smart Board
           </button>
           <button class="mode-toggle-btn ${c.mode === 'quiz' ? 'active' : ''}"
             onclick="window.setClassroomMode('quiz')">
@@ -356,6 +361,9 @@ function _renderStage(c, isTeacher, roomName, displayName) {
       </div>
     `;
   }
+
+  /* SIKO Smart Teaching Canvas mode */
+  if (c.mode === 'smartboard') return renderSmartTeachingCanvas();
 
   /* QUIZ mode */
   if (c.mode === 'quiz') {

@@ -21,7 +21,9 @@ files_to_sync = [
     "bookingFlow.js",
     "teacherOnboarding.js",
     "publicWebsite.js",
-    "ptmView.js"
+    "ptmView.js",
+    "classroom.js",
+    "smartTeachingCanvas.js"
 ]
 
 for fname in files_to_sync:
