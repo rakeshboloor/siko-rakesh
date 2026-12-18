@@ -47,6 +47,7 @@ JS_FILES = [
     os.path.join(OLD_VIEWS, 'parentDashboard.js'),
     os.path.join(OLD_VIEWS, 'parentLiveView.js'),
     os.path.join(OLD_VIEWS, 'adminDashboard.js'),
+    os.path.join(OLD_VIEWS, 'smartTeachingCanvas.js'),
     os.path.join(OLD_VIEWS, 'classroom.js'),
     os.path.join(OLD_VIEWS, 'assessment.js'),
     os.path.join(OLD_VIEWS, 'homework.js'),
